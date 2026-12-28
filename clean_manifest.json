@@ -1,0 +1,82 @@
+{
+  "mode": "sample",
+  "ISL_Gifs_clean": [
+    {
+      "original_filename": "good morning.gif",
+      "clean_filename": "good morning.gif",
+      "width": 600,
+      "height": 338,
+      "frames": 31,
+      "total_duration_ms": 3100,
+      "text_pixels_removed": 82104,
+      "remaining_text_pixels": 0,
+      "outside_mask_diff": 0.0,
+      "status": "cleaned",
+      "requires_manual_review": false
+    },
+    {
+      "original_filename": "are you busy.gif",
+      "clean_filename": "are you busy.gif",
+      "width": 600,
+      "height": 338,
+      "frames": 35,
+      "total_duration_ms": 3500,
+      "text_pixels_removed": 81728,
+      "remaining_text_pixels": 0,
+      "outside_mask_diff": 0.0,
+      "status": "cleaned",
+      "requires_manual_review": false
+    },
+    {
+      "original_filename": "hello.gif",
+      "clean_filename": "hello.gif",
+      "width": 320,
+      "height": 180,
+      "frames": 23,
+      "total_duration_ms": 2300,
+      "text_pixels_removed": 0,
+      "outside_mask_diff": 0.0,
+      "status": "copied_no_text_detected",
+      "requires_manual_review": false
+    },
+    {
+      "original_filename": "cat.gif",
+      "clean_filename": "cat.gif",
+      "width": 320,
+      "height": 180,
+      "frames": 34,
+      "total_duration_ms": 3400,
+      "text_pixels_removed": 7995,
+      "remaining_text_pixels": 268,
+      "outside_mask_diff": 0.0,
+      "status": "cleaned",
+      "requires_manual_review": false
+    }
+  ],
+  "letters_clean": [
+    {
+      "original_filename": "a.jpg",
+      "clean_filename": "a.jpg",
+      "width": 1440,
+      "height": 1080,
+      "frames": 1,
+      "text_pixels_removed": 3835,
+      "remaining_text_pixels": 0,
+      "outside_mask_diff": 0.0,
+      "status": "cleaned",
+      "requires_manual_review": false
+    },
+    {
+      "original_filename": "b.jpg",
+      "clean_filename": "b.jpg",
+      "width": 1440,
+      "height": 1080,
+      "frames": 1,
+      "text_pixels_removed": 4496,
+      "remaining_text_pixels": 0,
+      "outside_mask_diff": 0.0,
+      "status": "cleaned",
+      "requires_manual_review": false
+    }
+  ]
+}

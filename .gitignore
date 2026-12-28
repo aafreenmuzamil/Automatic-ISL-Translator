@@ -1,0 +1,17 @@
+# Node
+node_modules/
+frontend/dist/
+backend/.env
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# Local backups
+backup/
