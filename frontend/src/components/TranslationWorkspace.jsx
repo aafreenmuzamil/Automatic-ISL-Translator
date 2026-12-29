@@ -10,6 +10,8 @@ export function TranslationWorkspace({
   isStopping,
   engine,
   onEngineChange,
+  finalTranscript,
+  interimTranscript,
   translation,
   errorMessage,
   onStartListening,
@@ -27,6 +29,8 @@ export function TranslationWorkspace({
           isStopping={isStopping}
           engine={engine}
           onEngineChange={onEngineChange}
+          finalTranscript={finalTranscript}
+          interimTranscript={interimTranscript}
           hasTranslation={Boolean(translation)}
           onStartListening={onStartListening}
           onStopListening={onStopListening}

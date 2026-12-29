@@ -12,6 +12,8 @@ export function TranslatorPage() {
     isStopping,
     engine,
     setEngine,
+    finalTranscript,
+    interimTranscript,
     translation,
     errorMessage,
     handleStartListening,
@@ -30,6 +32,8 @@ export function TranslatorPage() {
         isStopping={isStopping}
         engine={engine}
         onEngineChange={setEngine}
+        finalTranscript={finalTranscript}
+        interimTranscript={interimTranscript}
         translation={translation}
         errorMessage={errorMessage}
         onStartListening={handleStartListening}

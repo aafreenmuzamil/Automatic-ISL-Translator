@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Mic, Square, Trash2, AlertTriangle } from 'lucide-react';
 import { StatusIndicator } from './StatusIndicator';
 
@@ -10,12 +10,23 @@ export function SpeechInput({
   isStopping,
   engine,
   onEngineChange,
+  finalTranscript,
+  interimTranscript,
   hasTranslation,
   onStartListening,
   onStopListening,
   onClear,
   errorMessage,
 }) {
+  const transcriptBoxRef = useRef(null);
+  const hasTranscript = Boolean(finalTranscript || interimTranscript);
+
+  useEffect(() => {
+    if (transcriptBoxRef.current) {
+      transcriptBoxRef.current.scrollTop = transcriptBoxRef.current.scrollHeight;
+    }
+  }, [finalTranscript, interimTranscript]);
+
   return (
     <section className="panel" aria-labelledby="speech-input-heading">
       <div className="panel__header">
@@ -81,7 +92,7 @@ export function SpeechInput({
           type="button"
           className="btn btn--ghost"
           onClick={onClear}
-          disabled={!hasTranslation && !errorMessage}
+          disabled={!hasTranslation && !errorMessage && !hasTranscript}
         >
           <Trash2 size={15} aria-hidden="true" />
           <span>Clear Output</span>
@@ -94,6 +105,33 @@ export function SpeechInput({
           <span>{errorMessage}</span>
         </div>
       )}
+
+      <div className="live-transcript">
+        <span className="live-transcript__label">Live Speech Transcript</span>
+        <div
+          ref={transcriptBoxRef}
+          className="live-transcript__box"
+          role="log"
+          aria-live="polite"
+          aria-label="Live speech-to-text transcript"
+        >
+          {hasTranscript ? (
+            <p className="live-transcript__text">
+              {finalTranscript}
+              {finalTranscript && interimTranscript ? ' ' : ''}
+              {interimTranscript && (
+                <span className="live-transcript__interim">{interimTranscript}</span>
+              )}
+            </p>
+          ) : (
+            <p className="live-transcript__placeholder">
+              {isListening
+                ? 'Listening... speak into your microphone.'
+                : 'Click "Start Listening" and speak into your microphone. Recognized words will appear here in real time.'}
+            </p>
+          )}
+        </div>
+      </div>
     </section>
   );
 }

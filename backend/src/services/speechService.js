@@ -118,6 +118,7 @@ class SpeechService {
       } else if (eventData.type === 'result') {
         const translation = translationService.translateText(eventData.text);
         this.broadcast('transcript', {
+          text: eventData.text,
           engine: eventData.engine,
           translation,
           timestamp: new Date().toISOString(),
